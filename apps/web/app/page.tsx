@@ -1,19 +1,23 @@
-import { Button } from "@workspace/ui/components/button"
+import Navbar from "@/components/navbar"
+import Hero from "@/components/hero"
+import LogoCloud from "@/components/logo-cloud"
+import Services from "@/components/services"
+import Projects from "@/components/projects"
+import Stats from "@/components/stats"
+import Contact from "@/components/contact"
+import Footer from "@/components/footer"
 
 export default function Page() {
   return (
-    <div className="flex min-h-svh p-6">
-      <div className="flex max-w-md min-w-0 flex-col gap-4 text-sm leading-loose">
-        <div>
-          <h1 className="font-medium">Project ready!</h1>
-          <p>You may now add components and start building.</p>
-          <p>We&apos;ve already added the button component for you.</p>
-          <Button className="mt-2">Button</Button>
-        </div>
-        <div className="text-muted-foreground font-mono text-xs">
-          (Press <kbd>d</kbd> to toggle dark mode)
-        </div>
-      </div>
-    </div>
+    <main className="min-h-screen bg-[#020617]" style={{ cursor: "none" }}>
+      <Navbar />
+      <Hero />
+      <LogoCloud />
+      <Services />
+      <Projects />
+      <Stats />
+      <Contact />
+      <Footer />
+    </main>
   )
 }

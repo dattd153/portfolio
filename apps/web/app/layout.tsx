@@ -1,15 +1,32 @@
-import { Geist, Geist_Mono, Figtree } from "next/font/google"
-
+import { Bebas_Neue, Syne, DM_Sans } from "next/font/google"
+import type { Metadata } from "next"
 import "@workspace/ui/globals.css"
 import { ThemeProvider } from "@/components/theme-provider"
-import { cn } from "@workspace/ui/lib/utils";
+import CustomCursor from "@/components/custom-cursor"
 
-const figtree = Figtree({subsets:['latin'],variable:'--font-sans'})
-
-const fontMono = Geist_Mono({
+const bebasNeue = Bebas_Neue({
+  weight: "400",
   subsets: ["latin"],
-  variable: "--font-mono",
+  variable: "--font-display",
 })
+
+const syne = Syne({
+  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
+  variable: "--font-heading",
+})
+
+const dmSans = DM_Sans({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "600", "700"],
+  variable: "--font-sans",
+})
+
+export const metadata: Metadata = {
+  title: "Alex Maven — Marketing Strategist",
+  description:
+    "Growth-obsessed marketing strategist turning brands into market leaders through data, creativity, and relentless execution.",
+}
 
 export default function RootLayout({
   children,
@@ -20,10 +37,17 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={cn("antialiased", fontMono.variable, "font-sans", figtree.variable)}
+      className={`antialiased dark ${bebasNeue.variable} ${syne.variable} ${dmSans.variable}`}
     >
-      <body>
-        <ThemeProvider>{children}</ThemeProvider>
+      <body className="font-sans">
+        <ThemeProvider
+          attribute="class"
+          defaultTheme="dark"
+          forcedTheme="dark"
+        >
+          <CustomCursor />
+          {children}
+        </ThemeProvider>
       </body>
     </html>
   )

@@ -76,7 +76,19 @@
     --sidebar-ring: oklch(0.556 0 0);
 }
 
+/* Orange accent */
+:root {
+  --orange: #FF5F1F;
+  --orange-dim: #E04810;
+  --orange-glow: rgba(255, 95, 31, 0.35);
+  --orange-subtle: rgba(255, 95, 31, 0.08);
+  --font-display: "Bebas Neue", sans-serif;
+  --font-heading: "Syne", sans-serif;
+}
+
 @theme inline {
+    --color-orange: #FF5F1F;
+    --color-orange-dim: #E04810;
     --color-background: var(--background);
     --color-foreground: var(--foreground);
     --color-card: var(--card);
@@ -124,5 +136,68 @@
     }
   body {
     @apply bg-background text-foreground;
+    font-family: "DM Sans", "Figtree", system-ui, sans-serif;
     }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: var(--font-heading, "Syne", sans-serif);
+  }
 }
+
+/* Custom scrollbar */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: #020617; }
+::-webkit-scrollbar-thumb { background: #FF5F1F40; border-radius: 3px; }
+::-webkit-scrollbar-thumb:hover { background: #FF5F1F80; }
+
+/* Orange glow utility */
+.orange-glow {
+  box-shadow: 0 0 30px var(--orange-glow), 0 0 60px rgba(255, 95, 31, 0.15);
+}
+.orange-glow-text {
+  text-shadow: 0 0 40px rgba(255, 95, 31, 0.6);
+}
+.glass {
+  background: rgba(255,255,255,0.03);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border: 1px solid rgba(255,255,255,0.08);
+}
+.glass-dark {
+  background: rgba(2, 6, 23, 0.7);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border-bottom: 1px solid rgba(255,255,255,0.07);
+}
+
+/* Noise texture overlay */
+.noise::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.03'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
+
+@keyframes marquee {
+  0% { transform: translateX(0%); }
+  100% { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee 28s linear infinite;
+}
+.animate-marquee:hover {
+  animation-play-state: paused;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(1deg); }
+}
+.animate-float { animation: float 5s ease-in-out infinite; }
+
+@keyframes pulse-orange {
+  0%, 100% { opacity: 0.4; transform: scale(1); }
+  50% { opacity: 0.8; transform: scale(1.05); }
+}
+.animate-pulse-orange { animation: pulse-orange 3s ease-in-out infinite; }
